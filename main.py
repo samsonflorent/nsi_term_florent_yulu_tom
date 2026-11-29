@@ -16,8 +16,9 @@ def display_menu():
 ╚══════════════════════════════════════╝
 """)
 
-def play_game(p):
+def play_game(p, numero):
     s = True
+    coups = 0
     while s == True:
         print(f"\n{p}")
         userCarChoiceInput = input("Quelle vehicule voulez vous sélectionner (v : voiture, c : camion) : ").lower()
@@ -29,33 +30,27 @@ def play_game(p):
             print("R -> Rouge \nB->Bleu \nV->Vert \nJ->Jaune \nM->Magenta \nC->Cyan \nG->Gris \nO->Orange \nP->Rose")
             continue
         vehicule_selectionne = None
-
         for voiture in p.voitures:
-
             # On vérifie la couleur
             if voiture.couleur[0] != userColorChoiceInput:
                 continue
-
             # On vérifie le type
             if userCarChoiceInput == "v" and voiture.taille == 2:
                 vehicule_selectionne = voiture
                 break
-
             elif userCarChoiceInput == "c" and voiture.taille == 3:
                 vehicule_selectionne = voiture
                 break
-
         if vehicule_selectionne is None:
             print("Aucun véhicule correspondant trouvé.")
             continue
-
         print(vehicule_selectionne.afficher())
 
         direction = input(
             "Dans quelle direction voulez-vous le déplacer "
             "(haut:H, bas:B, gauche:G, droite:D) ? "
         ).upper()
-        
+
         directions = ["D","G","H","B"]
         
         if direction not in directions:
@@ -72,13 +67,34 @@ def play_game(p):
 
         if p.mouvementdevoiture(vehicule_selectionne,direction,nDistance):
             print("Déplacement réussi !")
+            coups += 1
+            print(f"\nNombre de coups : {coups}")
             if userColorChoiceInput == "R" and userCarChoiceInput == "v":
-                if p.sortie(vehicule_selectionne) == True:
-                    print(f"Bravo tu as gagné le niveau {n}")
-                    break
+                print(vehicule_selectionne.afficher())
+                if p.sortie(vehicule_selectionne):
+                    print("""                              .''.       
+                               .''.      .        *''*    :_\/_:     . 
+                              :_\/_:   _\(/_  .:.*_\/_*   : /\ :  .'.:.'.
+                          .''.: /\ :   ./)\   ':'* /\ * :  '..'.  -=:o:=-
+                         :_\/_:'.:::.    ' *''*    * '.\'/.' _\(/_'.':'.'
+                         : /\ : :::::     *_\/_*     -= o =-  /)\    '  *
+                          '..'  ':::'     * /\ *     .'/.\'.   '
+                              *            *..*         :
+                               *
+                                *
+                        """)
+                    print(f"Bravo tu as gagné le niveau {numero} en {coups+1} coups !")
+                    reponseNextLevel = input("Voulez vous passer au niveau suivant ? (o/n) : ").lower()
+                    s = False
+                    if reponseNextLevel == "o":
+                        if numero == 40:
+                            print("Félicitations ! Vous avez terminé tous les niveaux disponibles.")
+                            break
+                        p = charger_niveau(numero+1)
+                        play_game(p, numero+1)                 
         else:
             print("Déplacement impossible !")
-
+        
 def main():
     while True:
         display_menu()
@@ -86,8 +102,8 @@ def main():
         if choice == "1":
             p = charger_niveau(1)
             if p is not None:
-                play_game(p)
-                input("Appuyez sur Entrée pour revenir...")
+                play_game(p, 1)
+                input("Appuyez sur Entrée pour revenir au menu...")
         elif choice == "2":
             print("Sélection du niveau")
             vtemp = False
@@ -100,9 +116,20 @@ def main():
                 print("Utilise un entier stp entre 1 et 40")
             p = charger_niveau(int(n))
             if p is not None:
-                play_game(p)
+                play_game(p, int(n))
         elif choice == "3":
-            print("Déplacez les véhicules pour libérer la voiture rouge.")
+            print(""" 
+ /$$$$$$$                      /$$             /$$                                    
+| $$__  $$                    | $$            | $$                                    
+| $$  \ $$ /$$   /$$  /$$$$$$$| $$$$$$$       | $$$$$$$   /$$$$$$  /$$   /$$  /$$$$$$ 
+| $$$$$$$/| $$  | $$ /$$_____/| $$__  $$      | $$__  $$ /$$__  $$| $$  | $$ /$$__  $$
+| $$__  $$| $$  | $$|  $$$$$$ | $$  \ $$      | $$  \ $$| $$  \ $$| $$  | $$| $$  \__/
+| $$  \ $$| $$  | $$ \____  $$| $$  | $$      | $$  | $$| $$  | $$| $$  | $$| $$      
+| $$  | $$|  $$$$$$/ /$$$$$$$/| $$  | $$      | $$  | $$|  $$$$$$/|  $$$$$$/| $$      
+|__/  |__/ \______/ |_______/ |__/  |__/      |__/  |__/ \______/  \______/ |__/      
+\nBienvenue dans le jeu Rush Hour !
+\nObjectif : Déplacer la voiture rouge (R) jusqu'à la sortie située à droite du plateau.""")
+            input("Appuyez sur Entrée pour revenir au menu...")
         elif choice == "4":
             print("Au revoir !")
             exit()
@@ -116,12 +143,10 @@ def charger_niveau(numero):
             f"cartes.niveau_{numero:02d}",
             fromlist=["plateau"]
         )
-
         donnees_plateau = module.plateau
         p = plateau.Plateau(donnees_plateau)
 
         return p
-
     except ModuleNotFoundError:
         print("Ce niveau n'existe pas.")
         return None

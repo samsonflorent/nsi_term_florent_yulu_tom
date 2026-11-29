@@ -57,7 +57,6 @@ class Plateau:
 
     
     def mouvementdevoiture(self, voiture, direction, distance : int):
-
         # Vérifier que la direction correspond à l'orientation
         if voiture.orientation == "H" and direction not in ("D", "G"):
             return False
@@ -91,13 +90,16 @@ class Plateau:
 
     def getState(self):
         return self.state
+    
     def sortie(self,voiture):
-        # c est la sortie pour la fin
-        x,y = self. position(voiture)
-        if (x,y) == self.porte:
+        x,y = self.position(voiture)
+        if (x,y+1) == self.porte:
             self.suppvoiture(voiture)
             print("bien joué vous avez passé le niveau !")
             self.state = "w"
+            return True
+        return False
+
     def actualiser_plateau(self):
         self.plateau = [
             [". " for _ in range(6)]
@@ -169,14 +171,4 @@ class Plateau:
             )
 
             self.voitures.append(voiture)
-            
-            
-    def sortie(self, voiture):
-        if voiture.couleur[0] == "R":
-            if voiture.orientation == "D":
-                if voiture.y + voiture.taille == 7:
-                    self.suppvoiture(voiture)
-                    self.state = "w"
-                    return True
-        return False
 
