@@ -1,5 +1,11 @@
 import plateau
 
+def demander_input(question):
+    print("\033[2K", end="")  # Efface la ligne actuelle
+    reponse = input(question)
+    print("\033[1A\033[2K", end="")  # Remonte et efface la ligne
+    return reponse
+
 def display_menu():
     print("""
 ╔══════════════════════════════════════╗
@@ -21,11 +27,11 @@ def play_game(p, numero):
     coups = 0
     while s == True:
         print(f"\n{p}")
-        userCarChoiceInput = input("Quelle vehicule voulez vous sélectionner (v : voiture, c : camion) : ").lower()
+        userCarChoiceInput = demander_input("Quelle vehicule voulez vous sélectionner (v : voiture, c : camion) : ").lower()
         if userCarChoiceInput not in ["v", "c"]:
             print("Type de véhicule invalide.")
             continue
-        userColorChoiceInput = input("De quelle couleur est votre vehicule (Rouge : R, Bleu : B, Jaune : J, Orange : O, ... et ainsi de suite, ? : liste des caractères/couleurs ) : ").upper()
+        userColorChoiceInput = demander_input("De quelle couleur est votre vehicule (Rouge : R, Bleu : B, Jaune : J, Orange : O, ... et ainsi de suite, ? : liste des caractères/couleurs ) : ").upper()
         if userColorChoiceInput == "?":
             print("R -> Rouge \nB->Bleu \nV->Vert \nJ->Jaune \nM->Magenta \nC->Cyan \nG->Gris \nO->Orange \nP->Rose")
             continue
@@ -46,7 +52,7 @@ def play_game(p, numero):
             continue
         print(vehicule_selectionne.afficher())
 
-        direction = input(
+        direction = demander_input(
             "Dans quelle direction voulez-vous le déplacer "
             "(haut:H, bas:B, gauche:G, droite:D) ? "
         ).upper()
@@ -58,12 +64,12 @@ def play_game(p, numero):
             continue
         nDistance = 0
         while nDistance == 0 :
-            ReponseNDistance = input("De combien de cases deplacer le véhicule : ")
-            if ReponseNDistance.isdigit():
+            ReponseNDistance = demander_input("De combien de cases deplacer le véhicule : ")
+            if ReponseNDistance.isdigit() and int(ReponseNDistance) > 0:
                 nDistance = int(ReponseNDistance)
                 continue
             else:
-                print("Prend un nombre stp")
+                print("Prenez un nombre plus grand que 0 svp")
 
         if p.mouvementdevoiture(vehicule_selectionne,direction,nDistance):
             print("Déplacement réussi !")
@@ -72,16 +78,16 @@ def play_game(p, numero):
             if userColorChoiceInput == "R" and userCarChoiceInput == "v":
                 print(vehicule_selectionne.afficher())
                 if p.sortie(vehicule_selectionne):
-                    print("""                              .''.       
+                    print(r"""                             .''.       
                                .''.      .        *''*    :_\/_:     . 
                               :_\/_:   _\(/_  .:.*_\/_*   : /\ :  .'.:.'.
                           .''.: /\ :   ./)\   ':'* /\ * :  '..'.  -=:o:=-
-                         :_\/_:'.:::.    ' *''*    * '.\'/.' _\(/_'.':'.'
+                         :_\/_:'.:::.    ' *''*    * '.\./.' _\(/_'.':'.'
                          : /\ : :::::     *_\/_*     -= o =-  /)\    '  *
-                          '..'  ':::'     * /\ *     .'/.\'.   '
-                              *            *..*         :
-                               *
-                                *
+                          '..'  ':::'     * /\ *     .'/.\.'.   '
+                                           *..*         :
+                               
+                                
                         """)
                     print(f"Bravo tu as gagné le niveau {numero} en {coups+1} coups !")
                     reponseNextLevel = input("Voulez vous passer au niveau suivant ? (o/n) : ").lower()
@@ -118,7 +124,7 @@ def main():
             if p is not None:
                 play_game(p, int(n))
         elif choice == "3":
-            print(""" 
+            print(r""" 
  /$$$$$$$                      /$$             /$$                                    
 | $$__  $$                    | $$            | $$                                    
 | $$  \ $$ /$$   /$$  /$$$$$$$| $$$$$$$       | $$$$$$$   /$$$$$$  /$$   /$$  /$$$$$$ 
