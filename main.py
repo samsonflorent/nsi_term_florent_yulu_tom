@@ -1,6 +1,9 @@
 import plateau
 
 def demander_input(question):
+    """Demande à l'utilisateur de saisir une réponse à une question, puis efface la ligne de saisie pour ne pas afficher la réponse à l'écran.
+    ENTRÉE -> question : str
+    SORTIE -> reponse : str"""
     print("\033[2K", end="")  # Efface la ligne actuelle
     reponse = input(question)
     print("\033[1A\033[2K", end="")  # Remonte et efface la ligne
@@ -23,6 +26,9 @@ def display_menu():
 """)
 
 def play_game(p, numero):
+    """boucle principale du jeu
+    ENTRÉE -> p : plateau.Plateau, numero : int
+    """
     s = True
     coups = 0
     while s == True:
@@ -102,6 +108,7 @@ def play_game(p, numero):
             print("Déplacement impossible !")
         
 def main():
+    """fonction principale du jeu"""
     while True:
         display_menu()
         choice = input("Votre choix : ")
@@ -144,6 +151,9 @@ def main():
 
 
 def charger_niveau(numero):
+    """Charge le niveau spécifié et retourne un objet plateau.Plateau correspondant
+    ENTRÉE -> numero : int
+    SORTIE -> p : plateau.Plateau ou None si le niveau n'existe pas"""
     try:
         module = __import__(
             f"cartes.niveau_{numero:02d}",
