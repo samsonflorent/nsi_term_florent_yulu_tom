@@ -51,9 +51,9 @@ def bouton_niveau():
     def choisir(n):
         p = charger_niveau(n)
 
-        if p is not None:
-            nouvelle_fenetre.destroy()
-            play_game(p)
+    if p is not None:
+        nouvelle_fenetre.destroy()
+        play_game(p, n)
 
     for i in range(1, 41):
 
@@ -83,7 +83,7 @@ def bouton_quitter():
 bouton = tk.Button(
     fenetre,
     text="▶ JOUER",
-    command=lambda: play_game(charger_niveau(1)),
+    command=lambda: play_game(charger_niveau(1), 1),
     bg="#FFD166",
     fg="black",
     font=("Arial", 12, "bold"),
