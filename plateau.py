@@ -140,7 +140,6 @@ class Plateau:
         # Compare la position de la voiture avec la case de la porte
         if (x,y+1) == self.porte:
             self.suppvoiture(voiture)
-            print("bien joué vous avez passé le niveau !")
             self.state = "w"
             return True
         return False
@@ -238,4 +237,3 @@ class Plateau:
             )
 
             self.voitures.append(voiture)
-

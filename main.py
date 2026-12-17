@@ -43,7 +43,7 @@ def play_game(p, numero):
     coups = 0
     while s == True:
         # Affiche l'état actuel du plateau avant chaque tour
-        print(f"\n{p}")
+        print(f"\nNiveau {numero} \n{p}")
         userCarChoiceInput = demander_input("Quelle vehicule voulez vous sélectionner (v : voiture, c : camion) : ").lower()
         if userCarChoiceInput not in ["v", "c"]:
             print("Type de véhicule invalide.")
@@ -69,7 +69,9 @@ def play_game(p, numero):
         if vehicule_selectionne is None:
             print("Aucun véhicule correspondant trouvé.")
             continue
-        print(vehicule_selectionne.afficher())
+
+        #La ligne en Dessous est un test pour savoir quelle voiture est séléctionnée
+        #print(vehicule_selectionne.afficher())
 
         direction = demander_input(
             "Dans quelle direction voulez-vous le déplacer "
@@ -95,13 +97,14 @@ def play_game(p, numero):
         # Le plateau vérifie si le mouvement est possible
         if p.mouvementdevoiture(vehicule_selectionne,direction,nDistance):
             print("Déplacement réussi !")
+            print(f"\n{p}")
             coups += 1
-            print(f"\nNombre de coups : {coups}")
+            print(f"\n\n\nNombre de coups : {coups}")
             # La victoire concerne seulement la voiture rouge de type voiture
             if userColorChoiceInput == "R" and userCarChoiceInput == "v":
-                print(vehicule_selectionne.afficher())
                 if p.sortie(vehicule_selectionne):
-                    print(r"""                             .''.       
+                    print(r"""  
+                                                           .''.       
                                .''.      .        *''*    :_\/_:     . 
                               :_\/_:   _\(/_  .:.*_\/_*   : /\ :  .'.:.'.
                           .''.: /\ :   ./)\   ':'* /\ * :  '..'.  -=:o:=-
@@ -112,7 +115,7 @@ def play_game(p, numero):
                                
                                 
                         """)
-                    print(f"Bravo tu as gagné le niveau {numero} en {coups+1} coups !")
+                    print(f"Bravo tu as gagné le niveau {numero} en {coups} coups !")
                     reponseNextLevel = input("Voulez vous passer au niveau suivant ? (o/n) : ").lower()
                     # Arrête la boucle de la partie en cours
                     s = False
