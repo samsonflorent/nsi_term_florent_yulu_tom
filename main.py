@@ -73,10 +73,7 @@ def play_game(p, numero):
         #La ligne en Dessous est un test pour savoir quelle voiture est séléctionnée
         #print(vehicule_selectionne.afficher())
 
-        direction = demander_input(
-            "Dans quelle direction voulez-vous le déplacer "
-            "(haut:H, bas:B, gauche:G, droite:D) ? "
-        ).upper()
+        direction = demander_input("Dans quelle direction voulez-vous le déplacer (haut:H, bas:B, gauche:G, droite:D) ? ").upper()
 
         # Les seules directions acceptées sont les initiales haut, bas, gauche et droite
         directions = ["D","G","H","B"]
