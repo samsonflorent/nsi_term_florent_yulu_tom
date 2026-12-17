@@ -50,10 +50,10 @@ def bouton_niveau():
 
     def choisir(n):
         p = charger_niveau(n)
-
-    if p is not None:
-        nouvelle_fenetre.destroy()
-        play_game(p, n)
+        
+        if p is not None:
+            nouvelle_fenetre.destroy()
+            play_game(p, n)
 
     for i in range(1, 41):
 
